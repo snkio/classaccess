@@ -17,10 +17,19 @@ export const registerController = async (req: Request, res: Response) => {
 
   const { username, password, displayName } = result.data;
 
-  const user = await authService.registerUser(username, password, displayName);
+  try {
+    const user = await authService.registerUser(
+      username,
+      password,
+      displayName,
+    );
 
-  return res.status(201).json({
-    message: "User created successfuly",
-    user,
-  });
+    return res.status(201).json({
+      message: "User created successfuly",
+      user,
+    });
+  } catch (error) {
+    console.log("Error:", error);
+    res.status(500).json({ message: "Internal Server Error" });
+  }
 };
