@@ -5,19 +5,19 @@
   "profileHash": "acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310",
   "roots": {
     "bookings": {
-      "model": "Bookings",
+      "model": "Booking",
       "namespace": "public"
     },
     "rooms": {
-      "model": "Rooms",
+      "model": "Room",
       "namespace": "public"
     },
     "sessions": {
-      "model": "Sessions",
+      "model": "Session",
       "namespace": "public"
     },
     "users": {
-      "model": "Users",
+      "model": "User",
       "namespace": "public"
     }
   },
@@ -25,7 +25,7 @@
     "namespaces": {
       "public": {
         "models": {
-          "Bookings": {
+          "Booking": {
             "fields": {
               "createdAt": {
                 "nullable": false,
@@ -109,7 +109,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Rooms",
+                  "model": "Room",
                   "namespace": "public"
                 }
               },
@@ -125,7 +125,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Users",
+                  "model": "User",
                   "namespace": "public"
                 }
               }
@@ -161,7 +161,7 @@
               "table": "bookings"
             }
           },
-          "Rooms": {
+          "Room": {
             "fields": {
               "capacity": {
                 "nullable": true,
@@ -227,7 +227,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Bookings",
+                  "model": "Booking",
                   "namespace": "public"
                 }
               }
@@ -257,7 +257,7 @@
               "table": "rooms"
             }
           },
-          "Sessions": {
+          "Session": {
             "fields": {
               "createdAt": {
                 "nullable": false,
@@ -317,7 +317,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Users",
+                  "model": "User",
                   "namespace": "public"
                 }
               }
@@ -344,7 +344,7 @@
               "table": "sessions"
             }
           },
-          "Users": {
+          "User": {
             "fields": {
               "createdAt": {
                 "nullable": false,
@@ -426,7 +426,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Bookings",
+                  "model": "Booking",
                   "namespace": "public"
                 }
               },
@@ -441,7 +441,7 @@
                   ]
                 },
                 "to": {
-                  "model": "Sessions",
+                  "model": "Session",
                   "namespace": "public"
                 }
               }
@@ -836,12 +836,6 @@
               "uniques": [
                 {
                   "columns": [
-                    "display_name"
-                  ],
-                  "name": "users_display_name_key"
-                },
-                {
-                  "columns": [
                     "username"
                   ],
                   "name": "users_username_key"
@@ -854,7 +848,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "cd6f2ef734c8bc3f95173c0b103b2c1ee29a39b2054b27f5d68240d9d1e48003"
+    "storageHash": "355c2f1ed49ed14e0943cef2b46bdd3dd2670ba77bdb3e2720d88c0e6486e5d9"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",

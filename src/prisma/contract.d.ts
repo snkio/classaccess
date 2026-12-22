@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'cd6f2ef734c8bc3f95173c0b103b2c1ee29a39b2054b27f5d68240d9d1e48003'>;
+  StorageHashBase<'355c2f1ed49ed14e0943cef2b46bdd3dd2670ba77bdb3e2720d88c0e6486e5d9'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'acce1918cc027c4643d54a338c3244818bcb05a68c5bf3bee655dc1ed12e8310'>;
@@ -323,58 +323,58 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Bookings = {
-    createdAt: FieldOutputTypes['public']['Bookings']['createdAt'];
-    endTime: FieldOutputTypes['public']['Bookings']['endTime'];
-    id: FieldOutputTypes['public']['Bookings']['id'];
-    isCancel: FieldOutputTypes['public']['Bookings']['isCancel'];
-    roomId: FieldOutputTypes['public']['Bookings']['roomId'];
-    startTime: FieldOutputTypes['public']['Bookings']['startTime'];
-    title: FieldOutputTypes['public']['Bookings']['title'];
-    userId: FieldOutputTypes['public']['Bookings']['userId'];
-    room: public_Rooms;
-    user: public_Users;
+  export type public_Booking = {
+    createdAt: FieldOutputTypes['public']['Booking']['createdAt'];
+    endTime: FieldOutputTypes['public']['Booking']['endTime'];
+    id: FieldOutputTypes['public']['Booking']['id'];
+    isCancel: FieldOutputTypes['public']['Booking']['isCancel'];
+    roomId: FieldOutputTypes['public']['Booking']['roomId'];
+    startTime: FieldOutputTypes['public']['Booking']['startTime'];
+    title: FieldOutputTypes['public']['Booking']['title'];
+    userId: FieldOutputTypes['public']['Booking']['userId'];
+    room: public_Room;
+    user: public_User;
     readonly [RelationKeys]?: 'room' | 'user';
   };
-  export type public_Rooms = {
-    capacity: FieldOutputTypes['public']['Rooms']['capacity'];
-    createdAt: FieldOutputTypes['public']['Rooms']['createdAt'];
-    geo: FieldOutputTypes['public']['Rooms']['geo'];
-    id: FieldOutputTypes['public']['Rooms']['id'];
-    isActive: FieldOutputTypes['public']['Rooms']['isActive'];
-    name: FieldOutputTypes['public']['Rooms']['name'];
-    bookings: public_Bookings[];
+  export type public_Room = {
+    capacity: FieldOutputTypes['public']['Room']['capacity'];
+    createdAt: FieldOutputTypes['public']['Room']['createdAt'];
+    geo: FieldOutputTypes['public']['Room']['geo'];
+    id: FieldOutputTypes['public']['Room']['id'];
+    isActive: FieldOutputTypes['public']['Room']['isActive'];
+    name: FieldOutputTypes['public']['Room']['name'];
+    bookings: public_Booking[];
     readonly [RelationKeys]?: 'bookings';
   };
-  export type public_Sessions = {
-    createdAt: FieldOutputTypes['public']['Sessions']['createdAt'];
-    expiresAt: FieldOutputTypes['public']['Sessions']['expiresAt'];
-    id: FieldOutputTypes['public']['Sessions']['id'];
-    tokenHash: FieldOutputTypes['public']['Sessions']['tokenHash'];
-    userId: FieldOutputTypes['public']['Sessions']['userId'];
-    user: public_Users;
+  export type public_Session = {
+    createdAt: FieldOutputTypes['public']['Session']['createdAt'];
+    expiresAt: FieldOutputTypes['public']['Session']['expiresAt'];
+    id: FieldOutputTypes['public']['Session']['id'];
+    tokenHash: FieldOutputTypes['public']['Session']['tokenHash'];
+    userId: FieldOutputTypes['public']['Session']['userId'];
+    user: public_User;
     readonly [RelationKeys]?: 'user';
   };
-  export type public_Users = {
-    createdAt: FieldOutputTypes['public']['Users']['createdAt'];
-    displayName: FieldOutputTypes['public']['Users']['displayName'];
-    id: FieldOutputTypes['public']['Users']['id'];
-    lastActivity: FieldOutputTypes['public']['Users']['lastActivity'];
-    passwordHash: FieldOutputTypes['public']['Users']['passwordHash'];
-    role: FieldOutputTypes['public']['Users']['role'];
-    username: FieldOutputTypes['public']['Users']['username'];
-    bookings: public_Bookings[];
-    sessions: public_Sessions[];
+  export type public_User = {
+    createdAt: FieldOutputTypes['public']['User']['createdAt'];
+    displayName: FieldOutputTypes['public']['User']['displayName'];
+    id: FieldOutputTypes['public']['User']['id'];
+    lastActivity: FieldOutputTypes['public']['User']['lastActivity'];
+    passwordHash: FieldOutputTypes['public']['User']['passwordHash'];
+    role: FieldOutputTypes['public']['User']['role'];
+    username: FieldOutputTypes['public']['User']['username'];
+    bookings: public_Booking[];
+    sessions: public_Session[];
     readonly [RelationKeys]?: 'bookings' | 'sessions';
   };
 }
 
 export declare const models: {
   public: {
-    Bookings: Models.public_Bookings;
-    Rooms: Models.public_Rooms;
-    Sessions: Models.public_Sessions;
-    Users: Models.public_Users;
+    Booking: Models.public_Booking;
+    Room: Models.public_Room;
+    Session: Models.public_Session;
+    User: Models.public_User;
   };
 };
 
@@ -676,10 +676,6 @@ type ContractBase = Omit<
               };
               primaryKey: { readonly columns: readonly ['id']; readonly name: 'users_pkey' };
               uniques: readonly [
-                {
-                  readonly columns: readonly ['display_name'];
-                  readonly name: 'users_display_name_key';
-                },
                 { readonly columns: readonly ['username']; readonly name: 'users_username_key' },
               ];
               indexes: readonly [];
@@ -696,16 +692,16 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly bookings: { readonly namespace: 'public' & NamespaceId; readonly model: 'Bookings' };
-    readonly rooms: { readonly namespace: 'public' & NamespaceId; readonly model: 'Rooms' };
-    readonly sessions: { readonly namespace: 'public' & NamespaceId; readonly model: 'Sessions' };
-    readonly users: { readonly namespace: 'public' & NamespaceId; readonly model: 'Users' };
+    readonly bookings: { readonly namespace: 'public' & NamespaceId; readonly model: 'Booking' };
+    readonly rooms: { readonly namespace: 'public' & NamespaceId; readonly model: 'Room' };
+    readonly sessions: { readonly namespace: 'public' & NamespaceId; readonly model: 'Session' };
+    readonly users: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Bookings: {
+          readonly Booking: {
             readonly fields: {
               readonly createdAt: {
                 readonly nullable: false;
@@ -758,10 +754,7 @@ type ContractBase = Omit<
             };
             readonly relations: {
               readonly room: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Rooms';
-                };
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Room' };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
@@ -770,10 +763,7 @@ type ContractBase = Omit<
                 };
               };
               readonly user: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Users';
-                };
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
@@ -797,7 +787,7 @@ type ContractBase = Omit<
               };
             };
           };
-          readonly Rooms: {
+          readonly Room: {
             readonly fields: {
               readonly capacity: {
                 readonly nullable: true;
@@ -840,7 +830,7 @@ type ContractBase = Omit<
               readonly bookings: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Bookings';
+                  readonly model: 'Booking';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -862,7 +852,7 @@ type ContractBase = Omit<
               };
             };
           };
-          readonly Sessions: {
+          readonly Session: {
             readonly fields: {
               readonly createdAt: {
                 readonly nullable: false;
@@ -899,10 +889,7 @@ type ContractBase = Omit<
             };
             readonly relations: {
               readonly user: {
-                readonly to: {
-                  readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Users';
-                };
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
@@ -923,7 +910,7 @@ type ContractBase = Omit<
               };
             };
           };
-          readonly Users: {
+          readonly User: {
             readonly fields: {
               readonly createdAt: {
                 readonly nullable: false;
@@ -982,7 +969,7 @@ type ContractBase = Omit<
               readonly bookings: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Bookings';
+                  readonly model: 'Booking';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {
@@ -993,7 +980,7 @@ type ContractBase = Omit<
               readonly sessions: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
-                  readonly model: 'Sessions';
+                  readonly model: 'Session';
                 };
                 readonly cardinality: '1:N';
                 readonly on: {

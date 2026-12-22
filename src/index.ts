@@ -1,9 +1,13 @@
-import { db } from "./prisma/db.js";
-
-import express, { type Express, type Request, type Response } from "express";
-const app = express();
-
+import express, { type Express } from "express";
+import { userRouter } from "./routes/user.router";
+import { authRouter } from "./routes/auth.router";
 const PORT = 3000;
+
+const app: Express = express();
+app.use(express.json());
+
+app.use("/api/users", userRouter);
+app.use("/api/auth", authRouter);
 
 app.listen(PORT, () => {
   console.log(`Server launched on: http://localhost:${PORT}`);
