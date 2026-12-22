@@ -1,0 +1,56 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+model Rooms {
+  id        Int                                    @id(map: "rooms_pkey") @default(autoincrement())
+  name      String(storage: varchar, length: 255)
+  capacity  Int?
+  geo       String(storage: varchar, length: 255)?
+  isActive  Boolean                                @default(true) @map("is_active")
+  createdAt DateTime(precision: 6)                 @default(now()) @map("created_at")
+  bookings  Bookings[]
+
+  @@check(expression: sql`(capacity > 0)`, map: "rooms_capacity_check")
+  @@map("rooms")
+}
+
+model Users {
+  id           Int                                   @id(map: "users_pkey") @default(autoincrement())
+  username     String(storage: varchar, length: 50)  @unique(map: "users_username_key")
+  displayName  String(storage: varchar, length: 80)  @unique(map: "users_display_name_key") @map("display_name")
+  passwordHash String(storage: varchar, length: 255) @map("password_hash")
+  role         String(storage: varchar, length: 30)  @default("guest")
+  lastActivity DateTime(precision: 6)                @default(now()) @map("last_activity")
+  createdAt    DateTime(precision: 6)                @default(now()) @map("created_at")
+  bookings     Bookings[]
+  sessions     Sessions[]
+
+  @@map("users")
+}
+
+model Bookings {
+  id        Int                                   @id(map: "bookings_pkey") @default(autoincrement())
+  title     String(storage: varchar, length: 175)
+  userId    Int                                   @map("user_id")
+  roomId    Int                                   @map("room_id")
+  startTime DateTime(precision: 6)                @map("start_time")
+  endTime   DateTime(precision: 6)                @map("end_time")
+  isCancel  Boolean                               @default(false) @map("is_cancel")
+  createdAt DateTime(precision: 6)                @default(now()) @map("created_at")
+  room      Rooms                                 @relation(fields: [roomId], references: [id], map: "bookings_room_id_fkey", index: false)
+  user      Users                                 @relation(fields: [userId], references: [id], onDelete: Cascade, map: "bookings_user_id_fkey", index: false)
+
+  @@check(expression: sql`(end_time > start_time)`, map: "bookings_check")
+  @@map("bookings")
+}
+
+model Sessions {
+  id        Int                                   @id(map: "sessions_pkey") @default(autoincrement())
+  userId    Int                                   @map("user_id")
+  tokenHash String(storage: varchar, length: 255) @unique(map: "sessions_token_hash_key") @map("token_hash")
+  expiresAt DateTime(precision: 6)                @map("expires_at")
+  createdAt DateTime(precision: 6)                @default(now()) @map("created_at")
+  user      Users                                 @relation(fields: [userId], references: [id], onDelete: Cascade, map: "sessions_user_id_fkey", index: false)
+
+  @@map("sessions")
+}
