@@ -85,3 +85,24 @@ export const loginController = async (req: Request, res: Response) => {
     return res.status(500).json({ message: "Internal Server Error" });
   }
 };
+
+export const logoutController = async (req: Request, res: Response) => {
+  try {
+    const token = req.cookies[SESSION_NAME];
+
+    await sessionService.deleteSession(token);
+
+    res.clearCookie(SESSION_NAME, SESSION_OPTIONS);
+
+    return res.json({
+      message: "You was logout successfuly",
+    });
+  } catch (error) {
+    if (error instanceof AppError) {
+      return res.status(error.httpCode).json({ message: error.message });
+    }
+
+    console.log(error);
+    return res.status(500).json({ message: "Internal Server Error" });
+  }
+};

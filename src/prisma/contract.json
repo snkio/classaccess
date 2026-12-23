@@ -809,7 +809,7 @@
                   "dataType": "pg/varchar",
                   "default": {
                     "kind": "literal",
-                    "value": "guest"
+                    "value": "user"
                   },
                   "nullable": false,
                   "typeParams": {
@@ -848,7 +848,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "355c2f1ed49ed14e0943cef2b46bdd3dd2670ba77bdb3e2720d88c0e6486e5d9"
+    "storageHash": "e6a4eb51acd6ab4ff6d172f170653bdd86f9456fc197ebad4b3686d3de04d831"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",
