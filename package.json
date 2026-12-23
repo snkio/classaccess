@@ -20,6 +20,7 @@
     "@prisma/orm-postgres": "8.0.0-rc.29",
     "@prisma/orm-target-postgres": "8.0.0-rc.29",
     "@prisma/orm-toolchain": "8.0.0-rc.29",
+    "@types/cookie-parser": "^1.4.10",
     "@types/pg": "^8.23.1",
     "bcrypt": "^6.0.0",
     "cookie-parser": "^1.4.7",
