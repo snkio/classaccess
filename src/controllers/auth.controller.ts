@@ -1,7 +1,9 @@
 import { type Request, type Response } from "express";
 import { loginSchema, registerSchema } from "../schemas/auth.schema";
 import * as authService from "../services/auth.service";
+import * as sessionService from "../services/session.service";
 import { AppError } from "../utils/AppError";
+import { SESSION_NAME, SESSION_OPTIONS } from "../config/cookie";
 
 export const registerController = async (req: Request, res: Response) => {
   const result = registerSchema.safeParse(req.body);
@@ -24,6 +26,13 @@ export const registerController = async (req: Request, res: Response) => {
       password,
       displayName,
     );
+
+    const session = await sessionService.createSessionToken(user.id);
+
+    res.cookie(SESSION_NAME, session.rawToken, {
+      ...SESSION_OPTIONS,
+      expires: session.expiresDate,
+    });
 
     return res.status(201).json({
       message: "User created successfuly",
@@ -57,6 +66,13 @@ export const loginController = async (req: Request, res: Response) => {
 
   try {
     const user = await authService.loginUser(username, password);
+
+    const session = await sessionService.createSessionToken(user.id);
+
+    res.cookie(SESSION_NAME, session.rawToken, {
+      ...SESSION_OPTIONS,
+      expires: session.expiresDate,
+    });
 
     res.json({ message: "Successfuly logged in", user });
   } catch (error) {
