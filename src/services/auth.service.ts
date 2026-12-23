@@ -34,5 +34,5 @@ export const loginUser = async (username: string, password: string) => {
 
   if (!isPasswordValid) throw new AppError("Wrong username or password", 401);
 
-  return { id: user.id, username: user.username };
+  return { id: user.id, username: user.username, role: user.role };
 };

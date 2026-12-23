@@ -23,9 +23,22 @@ export const findUserByUsername = async (username: string) => {
   const found = await db.orm.public.User.select(
     "id",
     "username",
+    "role",
     "passwordHash",
   )
     .where({ username })
+    .first();
+
+  return found;
+};
+
+export const findUserById = async (userId: number) => {
+  const found = await db.orm.public.User.select(
+    "username",
+    "displayName",
+    "role",
+  )
+    .where({ id: userId })
     .first();
 
   return found;

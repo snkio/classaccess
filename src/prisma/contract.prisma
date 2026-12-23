@@ -24,7 +24,7 @@ model User {
   username     String(storage: varchar, length: 50)  @unique(map: "users_username_key")
   displayName  String(storage: varchar, length: 80)  @map("display_name")
   passwordHash String(storage: varchar, length: 255) @map("password_hash")
-  role         String(storage: varchar, length: 30)  @default("guest")
+  role         String(storage: varchar, length: 30)  @default("user")
   lastActivity DateTime(precision: 6)                @default(now()) @map("last_activity")
   createdAt    DateTime(precision: 6)                @default(now()) @map("created_at")
   bookings     Booking[]
