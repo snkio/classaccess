@@ -18,3 +18,15 @@ export const createUser = async (
 
   return created;
 };
+
+export const findUserByUsername = async (username: string) => {
+  const found = await db.orm.public.User.select(
+    "id",
+    "username",
+    "passwordHash",
+  )
+    .where({ username })
+    .first();
+
+  return found;
+};
