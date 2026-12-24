@@ -43,3 +43,24 @@ export const findUserById = async (userId: number) => {
 
   return found;
 };
+
+export const findUserByIdWithPassword = async (userId: number) => {
+  const found = await db.orm.public.User.select(
+    "id",
+    "username",
+    "passwordHash",
+  )
+    .where({ id: userId })
+    .first();
+
+  return found;
+};
+
+export const changePasswordById = async (
+  userId: number,
+  newPasswordHash: string,
+) => {
+  await db.orm.public.User.where({
+    id: userId,
+  }).updateFirst({ passwordHash: newPasswordHash });
+};

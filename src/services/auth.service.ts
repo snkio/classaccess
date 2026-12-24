@@ -36,3 +36,29 @@ export const loginUser = async (username: string, password: string) => {
 
   return { id: user.id, username: user.username, role: user.role };
 };
+
+export const changeUserPassword = async (
+  userId: number,
+  oldPassword: string,
+  newPassword: string,
+) => {
+  const user = await authRepository.findUserByIdWithPassword(userId);
+
+  if (!user) throw new AppError("User not found", 404);
+
+  const isPasswordValid = await passwordUtil.verifyPassword(
+    oldPassword,
+    user?.passwordHash,
+  );
+
+  if (!isPasswordValid) throw new AppError("Invalid current password", 400);
+
+  if (oldPassword === newPassword)
+    throw new AppError("New password must be diffrent from the old one", 400);
+
+  const newPasswordHash = await passwordUtil.hashPassword(newPassword);
+
+  await authRepository.changePasswordById(user.id, newPasswordHash);
+
+  return { id: user.id, username: user.username };
+};

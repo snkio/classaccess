@@ -36,3 +36,8 @@ export const deleteSession = async (rawToken: string) => {
   const tokenHash = createHash(rawToken);
   return await sessionRepository.deleteSessionByHash(tokenHash);
 };
+
+export const deleteAllSessions = async (userId: number, rawToken: string) => {
+  const tokenHash = createHash(rawToken);
+  return await sessionRepository.deleteSessionsWithExclude(userId, tokenHash);
+};
