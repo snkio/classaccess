@@ -1,7 +1,6 @@
 import * as passwordUtil from "../utils/password";
 import * as authRepository from "../repositories/auth.repository";
 import { AppError } from "../utils/AppError";
-import { ToStringOptions } from "temporal-polyfill/fns/Duration";
 
 export const registerUser = async (
   username: string,
