@@ -31,6 +31,17 @@ export const loginSchema = z.object({
     .max(72, "Password must be at most 72 characters"),
 });
 
+export const changePasswordSchema = z.object({
+  oldPassword: z
+    .string()
+    .min(8, "Old password must be at least 8 characters")
+    .max(72, "Old password must be at most 72 characters"),
+  newPassword: z
+    .string()
+    .min(8, "New password must be at least 8 characters")
+    .max(72, "New password must be at most 72 characters"),
+});
+
 export const sessionSchema = z.object({
   session_token: z.string().min(1),
 });

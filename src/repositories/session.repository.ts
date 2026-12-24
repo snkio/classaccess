@@ -25,3 +25,12 @@ export const deleteSessionByHash = async (tokenHash: string) => {
     tokenHash,
   }).deleteFirst();
 };
+
+export const deleteSessionsWithExclude = async (
+  userId: number,
+  tokenHash: string,
+) => {
+  await db.orm.public.Session.where({ userId })
+    .where((s) => s.tokenHash.neq(tokenHash))
+    .deleteAll();
+};

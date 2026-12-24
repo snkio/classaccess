@@ -1,5 +1,9 @@
 import { type Request, type Response } from "express";
-import { loginSchema, registerSchema } from "../schemas/auth.schema";
+import {
+  changePasswordSchema,
+  loginSchema,
+  registerSchema,
+} from "../schemas/auth.schema";
 import * as authService from "../services/auth.service";
 import * as sessionService from "../services/session.service";
 import { AppError } from "../utils/AppError";
@@ -35,7 +39,7 @@ export const registerController = async (req: Request, res: Response) => {
     });
 
     return res.status(201).json({
-      message: "User created successfuly",
+      message: "User created successfully",
       user,
     });
   } catch (error) {
@@ -95,7 +99,47 @@ export const logoutController = async (req: Request, res: Response) => {
     res.clearCookie(SESSION_NAME, SESSION_OPTIONS);
 
     return res.json({
-      message: "You was logout successfuly",
+      message: "You was logout successfully",
+    });
+  } catch (error) {
+    if (error instanceof AppError) {
+      return res.status(error.httpCode).json({ message: error.message });
+    }
+
+    console.log(error);
+    return res.status(500).json({ message: "Internal Server Error" });
+  }
+};
+
+export const changePasswordController = async (req: Request, res: Response) => {
+  const result = changePasswordSchema.safeParse(req.body);
+
+  if (!result.success) {
+    return res.status(400).json({
+      message: "Validation failed",
+      errors: result.error.issues.map((item) => ({
+        path: item.path,
+        message: item.message,
+      })),
+    });
+  }
+
+  const { oldPassword, newPassword } = result.data;
+
+  try {
+    const token = req.cookies[SESSION_NAME];
+
+    const userChanges = await authService.changeUserPassword(
+      res.locals.user.id,
+      oldPassword,
+      newPassword,
+    );
+
+    await sessionService.deleteAllSessions(res.locals.user.id, token);
+
+    return res.json({
+      message: "Password was successfully changed",
+      user: userChanges,
     });
   } catch (error) {
     if (error instanceof AppError) {
