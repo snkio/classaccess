@@ -181,7 +181,7 @@
                 }
               },
               "geo": {
-                "nullable": true,
+                "nullable": false,
                 "type": {
                   "codecId": "sql/varchar@1",
                   "kind": "scalar",
@@ -630,7 +630,11 @@
                 "geo": {
                   "codecId": "sql/varchar@1",
                   "dataType": "pg/varchar",
-                  "nullable": true,
+                  "default": {
+                    "kind": "literal",
+                    "value": ""
+                  },
+                  "nullable": false,
                   "typeParams": {
                     "length": 255
                   }
@@ -848,7 +852,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "e6a4eb51acd6ab4ff6d172f170653bdd86f9456fc197ebad4b3686d3de04d831"
+    "storageHash": "702baeb2e4867f1d470a0b50cbafa47de93e60397c115598577e3294d7ba1c31"
   },
   "requiredCapabilities": [
     "conn.interactiveTransactions",
