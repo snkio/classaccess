@@ -1,4 +1,4 @@
-import { type Request, type Response } from "express";
+import { type Request, type Response, type NextFunction } from "express";
 import {
   changePasswordSchema,
   loginSchema,
@@ -6,23 +6,16 @@ import {
 } from "../schemas/auth.schema";
 import * as authService from "../services/auth.service";
 import * as sessionService from "../services/session.service";
-import { AppError } from "../utils/AppError";
 import { SESSION_NAME, SESSION_OPTIONS } from "../config/cookie";
 
-export const registerController = async (req: Request, res: Response) => {
-  const result = registerSchema.safeParse(req.body);
+export const registerController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  const result = registerSchema.parse(req.body);
 
-  if (!result.success) {
-    return res.status(400).json({
-      message: "Validation failed",
-      errors: result.error.issues.map((item) => ({
-        path: item.path,
-        message: item.message,
-      })),
-    });
-  }
-
-  const { username, password, displayName } = result.data;
+  const { username, password, displayName } = result;
 
   try {
     const user = await authService.registerUser(
@@ -43,30 +36,18 @@ export const registerController = async (req: Request, res: Response) => {
       user,
     });
   } catch (error) {
-    console.log("Error:", error);
-
-    if (error instanceof AppError) {
-      return res.status(error.httpCode).json({ message: error.message });
-    }
-
-    res.status(500).json({ message: "Internal Server Error" });
+    next(error);
   }
 };
 
-export const loginController = async (req: Request, res: Response) => {
-  const result = loginSchema.safeParse(req.body);
+export const loginController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  const result = loginSchema.parse(req.body);
 
-  if (!result.success) {
-    return res.status(400).json({
-      message: "Validation failed",
-      errors: result.error.issues.map((item) => ({
-        path: item.path,
-        message: item.message,
-      })),
-    });
-  }
-
-  const { username, password } = result.data;
+  const { username, password } = result;
 
   try {
     const user = await authService.loginUser(username, password);
@@ -80,17 +61,15 @@ export const loginController = async (req: Request, res: Response) => {
 
     res.json({ message: "Successfuly logged in", user });
   } catch (error) {
-    console.log("Error:", error);
-
-    if (error instanceof AppError) {
-      return res.status(error.httpCode).json({ message: error.message });
-    }
-
-    return res.status(500).json({ message: "Internal Server Error" });
+    next(error);
   }
 };
 
-export const logoutController = async (req: Request, res: Response) => {
+export const logoutController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     const token = req.cookies[SESSION_NAME];
 
@@ -102,29 +81,18 @@ export const logoutController = async (req: Request, res: Response) => {
       message: "You was logout successfully",
     });
   } catch (error) {
-    if (error instanceof AppError) {
-      return res.status(error.httpCode).json({ message: error.message });
-    }
-
-    console.log(error);
-    return res.status(500).json({ message: "Internal Server Error" });
+    next(error);
   }
 };
 
-export const changePasswordController = async (req: Request, res: Response) => {
-  const result = changePasswordSchema.safeParse(req.body);
+export const changePasswordController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  const result = changePasswordSchema.parse(req.body);
 
-  if (!result.success) {
-    return res.status(400).json({
-      message: "Validation failed",
-      errors: result.error.issues.map((item) => ({
-        path: item.path,
-        message: item.message,
-      })),
-    });
-  }
-
-  const { oldPassword, newPassword } = result.data;
+  const { oldPassword, newPassword } = result;
 
   try {
     const token = req.cookies[SESSION_NAME];
@@ -142,11 +110,6 @@ export const changePasswordController = async (req: Request, res: Response) => {
       user: userChanges,
     });
   } catch (error) {
-    if (error instanceof AppError) {
-      return res.status(error.httpCode).json({ message: error.message });
-    }
-
-    console.log(error);
-    return res.status(500).json({ message: "Internal Server Error" });
+    next(error);
   }
 };
