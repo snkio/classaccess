@@ -9,3 +9,7 @@ export const createNewRoom = async (
 
   return created;
 };
+
+export const roomsList = async (role: string) => {
+  return await roomRepository.getRooms(role);
+};

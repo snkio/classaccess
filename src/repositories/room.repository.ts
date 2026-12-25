@@ -14,3 +14,13 @@ export const createRoom = async (
 
   return created;
 };
+
+export const getRooms = async (role: string) => {
+  if (role !== "admin") {
+    return await db.orm.public.Room.select("id", "name", "capacity", "geo")
+      .where({ isActive: true })
+      .all();
+  }
+
+  return await db.orm.public.Room.all();
+};
