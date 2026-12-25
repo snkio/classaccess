@@ -10,7 +10,7 @@ model Room {
   id        Int                                    @id(map: "rooms_pkey") @default(autoincrement())
   name      String(storage: varchar, length: 255)
   capacity  Int?
-  geo       String(storage: varchar, length: 255)?
+  geo       String(storage: varchar, length: 255)  @default("")
   isActive  Boolean                                @default(true) @map("is_active")
   createdAt DateTime(precision: 6)                 @default(now()) @map("created_at")
   bookings  Booking[]
