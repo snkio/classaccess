@@ -1,7 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
 import * as roomService from "../services/room.service";
 import { roomCreateSchema } from "../schemas/room.schema";
-import { AppError } from "../utils/AppError";
 
 export const roomCreateController = async (
   req: Request,
@@ -23,4 +22,10 @@ export const roomCreateController = async (
   } catch (error) {
     next(error);
   }
+};
+
+export const roomsController = async (req: Request, res: Response) => {
+  const rooms = await roomService.roomsList(res.locals.user.role);
+
+  return res.json({ rooms });
 };
