@@ -1,7 +1,11 @@
-import { type Request, type Response } from "express";
+import { type Request, type Response, type NextFunction } from "express";
 import * as userService from "../services/user.service";
 
-export const usersController = async (req: Request, res: Response) => {
+export const usersController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
   try {
     if (res.locals.user.role !== "admin") {
       return res.status(403).json({ message: "Admin access required" });
@@ -11,7 +15,7 @@ export const usersController = async (req: Request, res: Response) => {
 
     return res.json({ users });
   } catch (error) {
-    console.error("Error:", error);
+    next(error);
   }
 };
 
