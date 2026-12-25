@@ -18,5 +18,3 @@ export const usersController = async (req: Request, res: Response) => {
 export const meController = (req: Request, res: Response) => {
   return res.json({ user: res.locals.user });
 };
-
-export const getUserController = (req: Request, res: Response) => {};
