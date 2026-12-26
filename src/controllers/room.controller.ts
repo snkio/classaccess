@@ -1,6 +1,6 @@
 import { type Request, type Response, type NextFunction } from "express";
 import * as roomService from "../services/room.service";
-import { roomCreateSchema } from "../schemas/room.schema";
+import * as roomSchemas from "../schemas/room.schema";
 
 export const roomCreateController = async (
   req: Request,
@@ -11,7 +11,7 @@ export const roomCreateController = async (
     return res.status(403).json({ message: "Admin access required" });
   }
 
-  const result = roomCreateSchema.parse(req.body);
+  const result = roomSchemas.roomCreateSchema.parse(req.body);
 
   const { name, capacity = null, geo = "" } = result;
 
@@ -28,4 +28,26 @@ export const roomsController = async (req: Request, res: Response) => {
   const rooms = await roomService.roomsList(res.locals.user.role);
 
   return res.json({ rooms });
+};
+
+export const editRoomController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  if (res.locals.user.role !== "admin") {
+    return res.status(403).json({ message: "Admin access required" });
+  }
+
+  const { id } = roomSchemas.querySchema.parse(req.params);
+
+  const result = roomSchemas.roomEditSchema.parse(req.body);
+
+  try {
+    const update = await roomService.editRoomInfo(id, result);
+
+    return res.json({ update });
+  } catch (error) {
+    next(error);
+  }
 };

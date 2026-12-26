@@ -24,3 +24,7 @@ export const getRooms = async (role: string) => {
 
   return await db.orm.public.Room.all();
 };
+
+export const editRoom = async (id: number, result: object) => {
+  return await db.orm.public.Room.where({ id }).updateAll({ ...result });
+};
