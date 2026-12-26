@@ -13,3 +13,7 @@ export const createNewRoom = async (
 export const roomsList = async (role: string) => {
   return await roomRepository.getRooms(role);
 };
+
+export const editRoomInfo = async (id: number, result: object) => {
+  return await roomRepository.editRoom(id, result);
+};
