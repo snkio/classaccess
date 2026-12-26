@@ -51,3 +51,23 @@ export const editRoomController = async (
     next(error);
   }
 };
+
+export const deleteRoomController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  if (res.locals.user.role !== "admin") {
+    return res.status(403).json({ message: "Admin access required" });
+  }
+
+  const { id } = roomSchemas.querySchema.parse(req.params);
+
+  try {
+    await roomService.roomDelete(id);
+
+    return res.json({ message: "Room was successfully deleted" });
+  } catch (error) {
+    next(error);
+  }
+};

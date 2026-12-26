@@ -1,4 +1,5 @@
 import * as roomRepository from "../repositories/room.repository";
+import { AppError } from "../utils/AppError";
 
 export const createNewRoom = async (
   name: string,
@@ -16,4 +17,10 @@ export const roomsList = async (role: string) => {
 
 export const editRoomInfo = async (id: number, result: object) => {
   return await roomRepository.editRoom(id, result);
+};
+
+export const roomDelete = async (id: number) => {
+  const room = await roomRepository.deleteRoom(id);
+
+  if (!room) throw new AppError("Room not found", 404);
 };
