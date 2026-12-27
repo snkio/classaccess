@@ -1,3 +1,4 @@
+import { start } from "repl";
 import * as bookingRepository from "../repositories/booking.repository";
 import { AppError } from "../utils/AppError";
 import { findRoomById } from "./room.service";
@@ -20,6 +21,14 @@ export const bookingCreate = async (
   }
 
   await findRoomById(roomId);
+
+  const conflict = await bookingRepository.checkBookingConflicts(
+    roomId,
+    startTime,
+    endTime,
+  );
+
+  if (conflict) throw new AppError("Room already booked on this time", 409);
 
   const create = await bookingRepository.createBooking(
     title,
