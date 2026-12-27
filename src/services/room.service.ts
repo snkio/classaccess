@@ -24,3 +24,11 @@ export const roomDelete = async (id: number) => {
 
   if (!room) throw new AppError("Room not found", 404);
 };
+
+export const findRoomById = async (id: number) => {
+  const room = await roomRepository.findExistedRoom(id);
+
+  if (!room) throw new AppError("Room not found", 404);
+
+  return room;
+};
