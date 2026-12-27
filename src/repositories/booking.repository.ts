@@ -1,5 +1,22 @@
 import { db } from "../prisma/db";
 
+export const checkBookings = async (role: string) => {
+  if (role !== "admin") {
+    return await db.orm.public.Booking.select(
+      "id",
+      "title",
+      "userId",
+      "roomId",
+      "startTime",
+      "endTime",
+    )
+      .where({ isCancel: false })
+      .all();
+  }
+
+  return await db.orm.public.Booking.all();
+};
+
 export const checkBookingConflicts = async (
   roomId: number,
   startTime: Date,

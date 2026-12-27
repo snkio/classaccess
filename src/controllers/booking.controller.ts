@@ -2,6 +2,12 @@ import { type Request, type Response, type NextFunction } from "express";
 import * as bookingSchema from "../schemas/booking.schema";
 import * as bookingService from "../services/booking.service";
 
+export const bookingsController = async (req: Request, res: Response) => {
+  const bookings = await bookingService.bookingsList(res.locals.user.role);
+
+  return res.json({ bookings });
+};
+
 export const createBookingController = async (
   req: Request,
   res: Response,

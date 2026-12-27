@@ -1,7 +1,12 @@
-import { start } from "repl";
 import * as bookingRepository from "../repositories/booking.repository";
 import { AppError } from "../utils/AppError";
 import { findRoomById } from "./room.service";
+
+export const bookingsList = async (role: string) => {
+  const list = await bookingRepository.checkBookings(role);
+
+  return list;
+};
 
 export const bookingCreate = async (
   title: string,
