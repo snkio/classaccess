@@ -32,3 +32,7 @@ export const editRoom = async (id: number, result: object) => {
 export const deleteRoom = async (id: number) => {
   return await db.orm.public.Room.where({ id }).deleteFirst();
 };
+
+export const findExistedRoom = async (id: number) => {
+  return await db.orm.public.Room.where({ id }).first();
+};
