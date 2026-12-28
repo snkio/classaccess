@@ -47,3 +47,33 @@ export const createBooking = async (
 
   return created;
 };
+
+export const findBooking = async (id: number, userId: number, role: string) => {
+  if (role !== "admin") {
+    return await db.orm.public.Booking.select(
+      "id",
+      "userId",
+      "roomId",
+      "startTime",
+      "endTime",
+    )
+      .where({ id, userId, isCancel: false })
+      .first();
+  }
+
+  return await db.orm.public.Booking.where({ id }).first();
+};
+
+export const updateBooking = async (id: number, data: object) => {
+  return await db.orm.public.Booking.select(
+    "id",
+    "title",
+    "userId",
+    "roomId",
+    "startTime",
+    "endTime",
+    "isCancel",
+  )
+    .where({ id })
+    .updateFirst({ ...data });
+};

@@ -31,3 +31,25 @@ export const createBookingController = async (
     next(error);
   }
 };
+
+export const updateBookingController = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  const { id } = bookingSchema.bookingQuerySchema.parse(req.params);
+
+  const result = bookingSchema.updateBookingSchema.parse(req.body);
+
+  try {
+    const booking = await bookingService.bookingUpdate(
+      id,
+      res.locals.user,
+      result,
+    );
+
+    return res.json({ message: "Booking successfully updated", booking });
+  } catch (error) {
+    next(error);
+  }
+};
