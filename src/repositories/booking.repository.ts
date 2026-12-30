@@ -77,3 +77,7 @@ export const updateBooking = async (id: number, data: object) => {
     .where({ id })
     .updateFirst({ ...data });
 };
+
+export const bookingDelete = async (id: number) => {
+  return await db.orm.public.Booking.where({ id }).deleteFirst();
+}

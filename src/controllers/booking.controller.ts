@@ -53,3 +53,22 @@ export const updateBookingController = async (
     next(error);
   }
 };
+
+
+export const deleteBookingController = async (req: Request, res: Response, next: NextFunction) => {
+  if (res.locals.user.role !== "admin") {
+    return res.status(403).json({ message: "Admin access required" });
+  }
+
+  const { id } = bookingSchema.bookingQuerySchema.parse(req.params);
+
+  try {
+    await bookingService.deleteBooking(id);
+
+    return res.json({
+      "message": "Booking successfully deleted",
+    })
+  } catch (error) {
+    next(error);
+  }
+}
