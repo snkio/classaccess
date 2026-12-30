@@ -107,3 +107,9 @@ export const bookingUpdate = async (
 
   return update;
 };
+
+export const deleteBooking = async (id: number) => {
+  const booking = await bookingRepository.bookingDelete(id);
+
+  if (!booking) throw new AppError("Booking not found", 404);
+}
