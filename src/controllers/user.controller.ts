@@ -7,10 +7,6 @@ export const usersController = async (
   next: NextFunction,
 ) => {
   try {
-    if (res.locals.user.role !== "admin") {
-      return res.status(403).json({ message: "Admin access required" });
-    }
-
     const users = await userService.usersList();
 
     return res.json({ users });

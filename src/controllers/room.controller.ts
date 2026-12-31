@@ -7,10 +7,6 @@ export const roomCreateController = async (
   res: Response,
   next: NextFunction,
 ) => {
-  if (res.locals.user.role !== "admin") {
-    return res.status(403).json({ message: "Admin access required" });
-  }
-
   const result = roomSchemas.roomCreateSchema.parse(req.body);
 
   const { name, capacity = null, geo = "" } = result;
@@ -35,10 +31,6 @@ export const editRoomController = async (
   res: Response,
   next: NextFunction,
 ) => {
-  if (res.locals.user.role !== "admin") {
-    return res.status(403).json({ message: "Admin access required" });
-  }
-
   const { id } = roomSchemas.querySchema.parse(req.params);
 
   const result = roomSchemas.roomEditSchema.parse(req.body);
@@ -57,10 +49,6 @@ export const deleteRoomController = async (
   res: Response,
   next: NextFunction,
 ) => {
-  if (res.locals.user.role !== "admin") {
-    return res.status(403).json({ message: "Admin access required" });
-  }
-
   const { id } = roomSchemas.querySchema.parse(req.params);
 
   try {
